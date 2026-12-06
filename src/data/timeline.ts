@@ -11,7 +11,7 @@ export interface Entry {
 // Newest first. Source: the 2026 CV; sentences only rephrase it.
 export const timeline: Entry[] = [
   { date: 'Jun 2026 – Present', kind: 'role', title: 'Independent AI/ML Engineer', org: 'Diaplous', story: 'Building services for maritime safety, where getting the system right matters well beyond the dashboard.' },
-  { date: '2026', kind: 'volunteer', title: 'Mentor', org: 'OpenHackathon and OpenConf', story: 'Mentoring teams at OpenHackathon and OpenConf 2026.' },
+  { date: 'Sep – Nov 2026', kind: 'volunteer', title: 'Mentor', org: 'OpenHackathon and OpenConf', story: 'Mentoring teams at OpenHackathon and OpenConf 2026.' },
   { date: 'May – Jun 2026', kind: 'volunteer', title: 'Project Buddy', org: 'SisTech', story: 'Acting as a project buddy with SisTech.' },
   { date: 'Jan 2024 – May 2026', kind: 'role', title: 'Data Science Team Lead, AI/ML Manager', org: 'GWI, Athens', story: 'Led the data science team through stakeholder management, project scoping, requirements and mentoring, and delivered end-to-end AI/ML/data pipelines as internal data products at scale for market research analytics. Explored AI tools such as ChatGPT, Cursor, Codex, Claude, Rovo, Lovable and MCP integrations, and promoted best practices in agentic software development.' },
   { date: 'Nov 2024', kind: 'award', title: 'Most fun project award', org: 'Hackathon Open Conf', story: 'EcoByte, a prototype Personalised Supplies AI Agent that reduces food waste by managing household inventory and predicting tailored needs.' },
