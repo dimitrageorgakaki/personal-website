@@ -27,7 +27,7 @@ export const skills: SkillGroup[] = [
   },
   {
     label: 'Data',
-    items: ['SQL', 'NoSQL', 'PostgreSQL', 'Redshift', 'ETL pipelines', 'Data warehousing', 'Big Data', 'PySpark', 'Pandas', 'Elastic Stack', 'MinIO data lake'],
+    items: ['SQL', 'NoSQL', 'ETL pipelines', 'Data warehousing', 'Big Data', 'PySpark', 'Elastic Stack', 'MinIO data lake'],
   },
   {
     label: 'Engineering',
