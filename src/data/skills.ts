@@ -12,7 +12,7 @@ export const skills: SkillGroup[] = [
   },
   {
     label: 'AI tools',
-    items: ['ChatGPT', 'Cursor', 'Codex', 'Claude', 'Rovo', 'Lovable', 'MCP', 'Agentic software development'],
+    items: ['Claude Code', 'Cursor', 'Codex'],
   },
   {
     label: 'Data',
@@ -20,7 +20,7 @@ export const skills: SkillGroup[] = [
   },
   {
     label: 'Engineering',
-    items: ['Python', 'Go', 'C', 'C++', 'Java', 'Django', 'Spring Boot', 'Angular', 'REST services', 'Cloud-native', 'Test-driven development'],
+    items: ['Python', 'Go', 'C', 'C++', 'Django', 'REST services', 'Cloud-native', 'Test-driven development'],
   },
   {
     label: 'Cloud & DevOps',
