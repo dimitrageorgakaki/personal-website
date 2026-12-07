@@ -1,5 +1,6 @@
 // Skills shown near the top of the home page, so recruiters can skim keywords quickly.
-// Every item is taken from the CV (job descriptions, project titles and technical stacks).
+// Items come from the CV (job descriptions, project titles and technical stacks); the AI tools
+// and Agentic Engineering groups were chosen by the site owner.
 export interface SkillGroup {
   label: string;
   items: string[];
@@ -7,12 +8,16 @@ export interface SkillGroup {
 
 export const skills: SkillGroup[] = [
   {
-    label: 'AI, ML & NLP',
-    items: ['Python', 'Python AI/ML libraries', 'NLP', 'NLTK', 'LDA topic modelling', 'Sentiment analysis', 'OpenAI Platform', 'AI agents'],
-  },
-  {
     label: 'AI tools',
     items: ['Claude Code', 'Cursor', 'Codex'],
+  },
+  {
+    label: 'Agentic Engineering',
+    items: ['Workflows', 'Tool & API integration', 'RAG', 'Evals & observability', 'Local AI models'],
+  },
+  {
+    label: 'AI, ML & NLP',
+    items: ['Python', 'Python AI/ML libraries', 'NLP', 'NLTK', 'LDA topic modelling', 'Sentiment analysis', 'OpenAI Platform', 'AI agents'],
   },
   {
     label: 'Data',
