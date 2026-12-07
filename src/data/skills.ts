@@ -1,4 +1,5 @@
 // Skills shown near the top of the home page, so recruiters can skim keywords quickly.
+// The groups are shown in alphabetical order (see SkillGroups.astro), so new ones can be added anywhere.
 // Items come from the CV (job descriptions, project titles and technical stacks); the AI tools
 // and Agentic Engineering groups were chosen by the site owner.
 export interface SkillGroup {
@@ -16,8 +17,13 @@ export const skills: SkillGroup[] = [
     items: ['Workflows', 'Tool & API integration', 'RAG', 'Evals & observability', 'Local AI models'],
   },
   {
-    label: 'AI, ML & NLP',
-    items: ['Python', 'Python AI/ML libraries', 'NLP', 'NLTK', 'LDA topic modelling', 'Sentiment analysis', 'OpenAI Platform', 'AI agents'],
+    label: 'Machine Learning & NLP',
+    items: [
+      'Python (scikit-learn, XGBoost, pandas, NumPy)',
+      'Topic Modeling (LDA)',
+      'Time-Series Forecasting & Predictive Modeling',
+      'Clustering & Segmentation',
+    ],
   },
   {
     label: 'Data',

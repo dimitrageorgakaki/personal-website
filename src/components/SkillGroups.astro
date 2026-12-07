@@ -1,10 +1,13 @@
 ---
 import { skills } from '../data/skills';
+
+// Alphabetical by group name, ignoring case.
+const groups = [...skills].sort((a, b) => a.label.localeCompare(b.label, 'en', { sensitivity: 'base' }));
 ---
 <section aria-labelledby="skills">
   <h2 id="skills">Skills</h2>
   <dl class="groups">
-    {skills.map((g) => (
+    {groups.map((g) => (
       <>
         <dt>{g.label}</dt>
         <dd>
