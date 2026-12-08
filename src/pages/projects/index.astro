@@ -36,6 +36,9 @@ const tags = [...new Set(projects.flatMap((p) => p.tags))].sort();
   .filters .tag { margin: 0; padding: 6px var(--space-2); background: transparent; cursor: pointer; }
   .filters .tag:hover { border-color: var(--accent); color: var(--accent); }
   .filters .tag.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .grid { margin-top: var(--space-5); display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  /* The page column is 720px wide; let the grid break out of it so three cards fit in a row. */
+  .grid { --grid-w: min(1080px, 100vw - 2 * var(--space-4)); margin-top: var(--space-5); display: grid; gap: var(--space-3); grid-template-columns: 1fr; width: var(--grid-w); margin-inline: calc(50% - var(--grid-w) / 2); }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   .grid :global([hidden]) { display: none; }
 </style>
