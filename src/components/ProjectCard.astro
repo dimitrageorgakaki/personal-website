@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../data/projects';
 import { Image } from 'astro:assets';
+import { url } from '../data/site';
 // Images live in src/assets/projects/ and are referenced by file name in src/data/projects.ts.
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 interface Props { project: Project }
@@ -25,7 +26,7 @@ const initials = project.title.split(/\s+/).map((w) => w[0]).join('').slice(0, 2
   </ul>
   {project.links.length > 0 && (
     <ul class="links">
-      {project.links.map((l) => <li><a href={l.href} rel="noopener">{l.label} →</a></li>)}
+      {project.links.map((l) => <li><a href={l.href.startsWith('/') ? url(l.href) : l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} →</a></li>)}
     </ul>
   )}
 </article>

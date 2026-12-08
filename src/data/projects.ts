@@ -25,6 +25,16 @@ export const projects: Project[] = [
     year: '2026',
     featured: true,
   },
+  {
+    title: 'Claude Code team agents',
+    summary:
+      'A role-based team of Claude Code subagents for full-stack repos: an architect, backend, frontend, devops, QA, reviewer and security agents, kept in their lanes by hooks, plus a multi-model cross-review command.',
+    tags: ['Claude Code', 'AI agents', 'Shell', 'Markdown'],
+    links: [{ label: 'Source', href: 'https://github.com/dimitrageorgakaki/claude-code-team-agents' }, { label: 'Read the post', href: '/blog/a-team-of-claude-code-agents/' }],
+    image: 'claude-code-team-agents.png',
+    imageAlt: 'Diagram of the team: an orchestrator coordinating architect, writer, QA and reviewer agents',
+    year: '2026',
+  },
   // Template: copy, fill in, and replace the placeholder above/below.
   // {
   //   title: 'Project name',
