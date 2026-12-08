@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     title: 'EcoByte: OpenConf 2024 hackathon',
     summary:
-      'Hackathon project from team Sustainathors: a Flask app that reduces food waste by using BigQuery stock and dietary profiles to ask Gemini for recipes from nearly expired items, or for a shopping list.',
+      'Winner of the Most Fun Project award at the OpenConf 2024 hackathon. Built with team Sustainathors: a Flask app that reduces food waste by using BigQuery stock and dietary profiles to ask Gemini for recipes from nearly expired items, or for a shopping list.',
     tags: ['Python', 'Flask', 'Gemini', 'BigQuery', 'Docker'],
     links: [{ label: 'Source', href: 'https://github.com/georgakd/openconf24_hackathon_sustainathors' }],
     image: 'ecobyte.webp',
