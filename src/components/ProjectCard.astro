@@ -1,0 +1,31 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<article class="card" data-tags={project.tags.join('|')}>
+  <div class="meta">{project.year}{project.featured && <span class="star"> · Featured</span>}</div>
+  <h3>{project.title}</h3>
+  <p>{project.summary}</p>
+  <ul class="tags" aria-label="Technologies">
+    {project.tags.map((t) => <li class="tag">{t}</li>)}
+  </ul>
+  {project.links.length > 0 && (
+    <ul class="links">
+      {project.links.map((l) => <li><a href={l.href} rel="noopener">{l.label} →</a></li>)}
+    </ul>
+  )}
+</article>
+<style>
+  .card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-md); box-shadow: var(--shadow-card); transition: transform .15s, border-color .15s; }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .meta { font-size: 14px; line-height: 21px; color: var(--muted); min-height: 21px; }
+  .star { color: var(--gold); }
+  h3 { margin: 0; }
+  p { font-size: 15px; line-height: 23px; margin: 0; flex: 1; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
+  .links { gap: var(--space-3); margin-top: var(--space-1); font-size: 15px; font-weight: 600; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
