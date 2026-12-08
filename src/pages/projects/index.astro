@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/projects';
+const sorted = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || (b.year ?? '').localeCompare(a.year ?? ''));
+const tags = [...new Set(projects.flatMap((p) => p.tags))].sort();
+---
+<Base title="Projects" description="Selected projects by Dimitra Georgakaki: software, AI architecture and research work, with the technologies behind each one.">
+  <section class="head">
+    <div class="eyebrow">Projects</div>
+    <h1>Things I've built</h1>
+    {tags.length > 1 && (
+      <ul class="filters" aria-label="Filter by technology">
+        <li><button type="button" class="tag active" data-filter="">All</button></li>
+        {tags.map((t) => <li><button type="button" class="tag" data-filter={t}>{t}</button></li>)}
+      </ul>
+    )}
+  </section>
+  <section class="grid" aria-label="Projects">
+    {sorted.map((p) => <ProjectCard project={p} />)}
+  </section>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.grid [data-tags]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter ?? '';
+    buttons.forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    cards.forEach((c) => { c.hidden = !!f && !(c.dataset.tags ?? '').split('|').includes(f); });
+  }));
+</script>
+<style>
+  .head { margin-top: var(--space-6); }
+  h1 { margin-top: var(--space-2); }
+  .filters { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-2); }
+  .filters .tag { margin: 0; padding: 6px var(--space-2); background: transparent; cursor: pointer; }
+  .filters .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .filters .tag.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .grid { margin-top: var(--space-5); display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .grid :global([hidden]) { display: none; }
+</style>

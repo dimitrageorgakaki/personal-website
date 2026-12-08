@@ -3,6 +3,7 @@ import { site, url } from '../data/site';
 const path = Astro.url.pathname;
 const internal = [
   { href: url('/biography/'), label: 'Biography' },
+  { href: url('/projects/'), label: 'Projects' },
   { href: url('/blog/'), label: 'Blog' },
 ];
 const current = (href: string) => path.startsWith(href);
