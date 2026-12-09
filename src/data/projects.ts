@@ -68,10 +68,10 @@ export const privateProjects: Project[] = [
     title: 'Diamond: a maritime safety platform',
     private: true,
     org: 'Diaplous',
-    role: 'Independent AI/ML Engineer in an AI-native small team',
+    role: 'Independent AI/ML Engineer in an AI-native team',
     summary:
-      'A cloud platform for maritime safety, built by a small team that works with AI at its core: sea routing and risk services, document processing, maps and notifications, deployed on Google Cloud with infrastructure as code.',
-    tags: ['AI/ML', 'Go', 'GCP', 'Terraform', 'Docker'],
+      'A cloud platform for maritime safety, built by a small team that works with AI at its core: automated reporting, continuous vessel monitoring, routing and risk services, maps and notifications, communication with local AI, deployed on Google Cloud with infrastructure as code.',
+    tags: ['AI', 'Go', 'Python', 'GCP', 'Terraform', 'Docker'],
     links: [],
     image: 'diamond.png',
     imageAlt: 'Illustration of a sea route from origin to destination passing a risk zone',
