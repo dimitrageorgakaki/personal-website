@@ -33,7 +33,7 @@ const initials = project.title.split(/\s+/).map((w) => w[0]).join('').slice(0, 2
   </ul>
   {project.private && (
     <ul class="links">
-      <li><a href={`mailto:${site.email}?subject=${encodeURIComponent(`Private access request: ${project.title}`)}`}>Request access →</a></li>
+      <li><a href={`mailto:${site.email}?subject=${encodeURIComponent(`Meeting request: ${project.title}`)}`}>Set up a meeting →</a></li>
     </ul>
   )}
   {project.links.length > 0 && (

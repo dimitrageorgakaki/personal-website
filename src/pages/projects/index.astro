@@ -23,8 +23,8 @@ const tags = [...new Set([...projects, ...privateProjects].flatMap((p) => p.tags
   {privateProjects.length > 0 && (
     <section class="private" aria-labelledby="private-heading">
       <h2 id="private-heading">Corporate work, available on request</h2>
-      <p class="intro">These are examples of what I built in my professional roles. The code can't be public, so each card is a description. If you're hiring, I'm happy to share a private link or set up a meeting to walk you through them.</p>
-      <p class="intro"><a class="button" href={`mailto:${site.email}?subject=${encodeURIComponent('Private projects: request')}`}>Ask for a private link</a></p>
+      <p class="intro">These are examples of what I built in my professional roles. The code can't be public, so each card is a description. If you're hiring, let's set up a meeting and I'll walk you through them.</p>
+      <p class="intro"><a class="button" href={`mailto:${site.email}?subject=${encodeURIComponent('Meeting request: corporate projects')}`}>Set up a meeting with me</a></p>
       <div class="grid">
         {privateProjects.map((p) => <ProjectCard project={p} />)}
       </div>
