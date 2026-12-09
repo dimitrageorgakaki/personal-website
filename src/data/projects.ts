@@ -71,7 +71,7 @@ export const projects: Project[] = [
     summary:
       'A technical case study for a food delivery company: exploring order data in BigQuery, then training LSTM models that forecast daily orders and earnings, and predict orders and spend for individual customers. Served as a Django REST web app and packaged with Docker.',
     tags: ['Python', 'LSTM', 'TensorFlow', 'Django', 'BigQuery', 'Docker'],
-    links: [],
+    links: [{ label: 'Source', href: 'https://github.com/georgakd/LSTM-predictions-for-efood' }],
     image: 'lstm-orders.png',
     imageAlt: 'Illustration of historical order bars followed by predicted bars',
     year: '2022',
