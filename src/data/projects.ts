@@ -83,7 +83,7 @@ export const privateProjects: Project[] = [
     role: 'ML Manager: requirements, solution design and development support',
     summary:
       'A forecasting service that projects internet adoption by country, age, gender and education level. It blends several statistical models with realistic ceilings and validation, and includes an optional LLM agent that reviews and corrects the projections.',
-    tags: ['Python', 'Forecasting', 'GCP', 'Docker', 'LLMs'],
+    tags: ['Python', 'Forecasting', 'GCP', 'Docker', 'LLMs', 'Cursor'],
     links: [],
     image: 'adoption-forecaster.png',
     imageAlt: 'Illustration of a forecast curve with a confidence band and a ceiling',
