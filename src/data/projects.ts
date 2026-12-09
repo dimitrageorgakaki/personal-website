@@ -94,7 +94,7 @@ export const privateProjects: Project[] = [
     org: 'Telecommunications company',
     role: 'Principal Engineer: led a small team; design, development, coaching and mentoring',
     summary:
-      'A scheduled pipeline that turns raw log events into topics engineers can act on: collection, cleaning and extraction, LDA topic modelling tuned with Optuna, and dashboards in Elasticsearch and Kibana, all containerised.',
+      'Winner of the Best Idea award at a global innovation programme, judged on impression, impact and novelty. An NLP engine that applies LDA topic modelling to find context and meaning in logs from complex systems such as a telecom application server: scheduled collection and cleaning, Optuna-tuned models, and Elasticsearch and Kibana dashboards, all containerised.',
     tags: ['Python', 'NLP', 'LDA', 'Optuna', 'Elasticsearch', 'Docker'],
     links: [],
     image: 'log-analytics.png',
