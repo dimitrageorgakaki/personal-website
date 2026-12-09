@@ -51,6 +51,20 @@ export const projects: Project[] = [
     imageAlt: 'Illustration of fresh food ingredients',
     year: '2024',
   },
+  {
+    title: 'PHOENIX',
+    summary:
+      'Research on energy-smart buildings, shown through three services: a dashboard where occupants monitor energy use, comfort and Smart Readiness Indicator (SRI) scores; demand flexibility management that coordinates building loads with utilities; and predictive maintenance that uses sensor analytics to detect faults in legacy building hardware.',
+    role: 'Head of Research Group',
+    tags: ['Smart buildings', 'Energy', 'Analytics', 'Predictive maintenance'],
+    links: [
+      { label: 'Dashboard video', href: 'https://www.youtube.com/watch?v=jm5tvqMHljc' },
+      { label: 'Demand flexibility video', href: 'https://www.youtube.com/watch?v=KiJNjlSWqIA' },
+      { label: 'Predictive maintenance video', href: 'https://www.youtube.com/watch?v=8vFD3U6_Ajo' },
+    ],
+    image: 'phoenix.png',
+    imageAlt: 'Illustration of a building exchanging energy with the grid, with sensors on its windows',
+  },
   // Template: copy, fill in, and replace the placeholder above/below.
   // {
   //   title: 'Project name',
