@@ -65,9 +65,9 @@ export const projects: Project[] = [
 // Corporate work: shown in the "available on request" section. Do NOT put repo links here.
 export const privateProjects: Project[] = [
   {
-    title: 'Adoption forecaster',
+    title: "Forecast next year's Internet Penetration rates based on gender/age/educational profile/country",
     private: true,
-    org: 'GWI',
+    org: 'Market research company',
     role: 'ML Manager: requirements, solution design and development support',
     summary:
       'A forecasting service that projects internet adoption by country, age, gender and education level. It blends several statistical models with realistic ceilings and validation, and includes an optional LLM agent that reviews and corrects the projections.',
