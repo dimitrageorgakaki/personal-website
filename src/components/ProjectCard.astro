@@ -1,7 +1,7 @@
 ---
 import type { Project } from '../data/projects';
 import { Image } from 'astro:assets';
-import { url } from '../data/site';
+import { site, url } from '../data/site';
 // Images live in src/assets/projects/ and are referenced by file name in src/data/projects.ts.
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 interface Props { project: Project }
@@ -10,7 +10,7 @@ const img = project.image ? images[`../assets/projects/${project.image}`]?.defau
 if (project.image && !img) console.warn(`[projects] Image not found: src/assets/projects/${project.image}`);
 const initials = project.title.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
-<article class="card" data-tags={project.tags.join('|')}>
+<article class:list={['card', { private: project.private }]} data-tags={project.tags.join('|')}>
   <div class="media">
     {img ? (
       <Image src={img} alt={project.imageAlt ?? `Preview of ${project.title}`} widths={[360, 720]} sizes="(max-width: 600px) 100vw, 360px" loading="lazy" />
@@ -18,12 +18,24 @@ const initials = project.title.split(/\s+/).map((w) => w[0]).join('').slice(0, 2
       <div class="placeholder" aria-hidden="true">{initials}</div>
     )}
   </div>
-  <div class="meta">{project.year}{project.featured && <span class="star"> · Featured</span>}</div>
+  <div class="meta">
+    {project.private ? (
+      <><span class="lock"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Private</span>{project.org && <> · {project.org}</>}</>
+    ) : (
+      <>{project.year}{project.featured && <span class="star"> · Featured</span>}</>
+    )}
+  </div>
   <h3>{project.title}</h3>
+  {project.role && <p class="role"><strong>My role:</strong> {project.role}</p>}
   <p>{project.summary}</p>
   <ul class="tags" aria-label="Technologies">
     {project.tags.map((t) => <li class="tag">{t}</li>)}
   </ul>
+  {project.private && (
+    <ul class="links">
+      <li><a href={`mailto:${site.email}?subject=${encodeURIComponent(`Meeting request: ${project.title}`)}`}>Set up a meeting →</a></li>
+    </ul>
+  )}
   {project.links.length > 0 && (
     <ul class="links">
       {project.links.map((l) => <li><a href={l.href.startsWith('/') ? url(l.href) : l.href} rel={l.href.startsWith('/') ? undefined : 'noopener'}>{l.label} →</a></li>)}
@@ -37,6 +49,9 @@ const initials = project.title.split(/\s+/).map((w) => w[0]).join('').slice(0, 2
   .media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .placeholder { width: 100%; height: 100%; display: grid; place-items: center; font: 700 40px/1 var(--font-display); color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--pink)); }
   .meta { font-size: 14px; line-height: 21px; color: var(--muted); min-height: 21px; }
+  .lock { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ink); }
+  .card.private { border-style: dashed; }
+  .role { flex: 0; }
   .star { color: var(--gold); }
   h3 { margin: 0; }
   p { font-size: 15px; line-height: 23px; margin: 0; flex: 1; }

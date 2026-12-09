@@ -10,6 +10,12 @@ export interface Project {
   /** Alt text for the image; defaults to a description built from the title. */
   imageAlt?: string;
   year?: string;
+  /** Corporate work that can't be public: shown in its own section with a 'Request access' button instead of links. */
+  private?: boolean;
+  /** Your role on the project (shown on private cards). */
+  role?: string;
+  /** Employer or context (shown on private cards). */
+  org?: string;
   featured?: boolean;
 }
 
@@ -54,4 +60,20 @@ export const projects: Project[] = [
   //   image: 'project-name.png',
   //   year: '2025',
   // },
+];
+
+// Corporate work: shown in the "available on request" section. Do NOT put repo links here.
+export const privateProjects: Project[] = [
+  {
+    title: "Forecast next year's Internet Penetration rates based on gender/age/educational profile/country",
+    private: true,
+    org: 'Market research company',
+    role: 'ML Manager: requirements, solution design and development support',
+    summary:
+      'A forecasting service that projects internet adoption by country, age, gender and education level. It blends several statistical models with realistic ceilings and validation, and includes an optional LLM agent that reviews and corrects the projections.',
+    tags: ['Python', 'Forecasting', 'GCP', 'Docker', 'LLM agents'],
+    links: [],
+    image: 'adoption-forecaster.png',
+    imageAlt: 'Illustration of a forecast curve with a confidence band and a ceiling',
+  },
 ];
