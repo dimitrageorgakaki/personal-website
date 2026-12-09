@@ -66,6 +66,16 @@ export const projects: Project[] = [
     imageAlt: 'Illustration of a building exchanging energy with the grid, with sensors on its windows',
     year: '2022',
   },
+  {
+    title: 'LSTM predictions of online food orders',
+    summary:
+      'A technical case study for a food delivery company: exploring order data in BigQuery, then training LSTM models that forecast daily orders and earnings, and predict orders and spend for individual customers. Served as a Django REST web app and packaged with Docker.',
+    tags: ['Python', 'LSTM', 'TensorFlow', 'Django', 'BigQuery', 'Docker'],
+    links: [{ label: 'Source', href: 'https://github.com/georgakd/LSTM-predictions-for-efood' }],
+    image: 'lstm-orders.png',
+    imageAlt: 'Illustration of historical order bars followed by predicted bars',
+    year: '2022',
+  },
   // Template: copy, fill in, and replace the placeholder above/below.
   // {
   //   title: 'Project name',
