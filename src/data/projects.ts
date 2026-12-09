@@ -71,7 +71,7 @@ export const privateProjects: Project[] = [
     role: 'Independent AI/ML Engineer in an AI-native team',
     summary:
       'A cloud platform for maritime safety, built by a small team that works with AI at its core: automated reporting, continuous vessel monitoring, routing and risk services, maps and notifications, communication with local AI, deployed on Google Cloud with infrastructure as code.',
-    tags: ['AI', 'Go', 'Python', 'GCP', 'Terraform', 'Docker'],
+    tags: ['AI', 'Claude', 'Go', 'Python', 'GCP', 'Terraform', 'Docker'],
     links: [],
     image: 'diamond.png',
     imageAlt: 'Illustration of a sea route from origin to destination passing a risk zone',
