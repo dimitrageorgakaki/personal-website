@@ -35,7 +35,7 @@ export const projects: Project[] = [
     title: 'Claude Code team agents',
     summary:
       'A role-based team of Claude Code subagents for full-stack repos: an architect, backend, frontend, devops, QA, reviewer and security agents, kept in their lanes by hooks, plus a multi-model cross-review command.',
-    tags: ['Claude Code', 'AI agents', 'Shell', 'Markdown'],
+    tags: ['Claude Code', 'Agents', 'Shell', 'Markdown'],
     links: [{ label: 'Source', href: 'https://github.com/dimitrageorgakaki/claude-code-team-agents' }, { label: 'Read the post', href: '/blog/a-team-of-claude-code-agents/' }],
     image: 'claude-code-team-agents.png',
     imageAlt: 'Diagram of the team: an orchestrator coordinating architect, writer, QA and reviewer agents',
@@ -71,7 +71,7 @@ export const privateProjects: Project[] = [
     role: 'Independent AI/ML Engineer in an AI-native team',
     summary:
       'A cloud platform for maritime safety, built by a small team that works with AI at its core: automated reporting, continuous vessel monitoring, routing and risk services, maps and notifications, communication with local AI, deployed on Google Cloud with infrastructure as code.',
-    tags: ['AI', 'Go', 'Python', 'GCP', 'Terraform', 'Docker'],
+    tags: ['AI', 'Claude', 'Go', 'Python', 'GCP', 'Terraform', 'Docker'],
     links: [],
     image: 'diamond.png',
     imageAlt: 'Illustration of a sea route from origin to destination passing a risk zone',
@@ -83,7 +83,7 @@ export const privateProjects: Project[] = [
     role: 'ML Manager: requirements, solution design and development support',
     summary:
       'A forecasting service that projects internet adoption by country, age, gender and education level. It blends several statistical models with realistic ceilings and validation, and includes an optional LLM agent that reviews and corrects the projections.',
-    tags: ['Python', 'Forecasting', 'GCP', 'Docker', 'LLM agents'],
+    tags: ['Python', 'Forecasting', 'GCP', 'Docker', 'LLMs', 'Cursor'],
     links: [],
     image: 'adoption-forecaster.png',
     imageAlt: 'Illustration of a forecast curve with a confidence band and a ceiling',
