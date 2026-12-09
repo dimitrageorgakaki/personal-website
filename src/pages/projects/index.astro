@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { projects } from '../../data/projects';
+import { projects, privateProjects } from '../../data/projects';
+import { site } from '../../data/site';
 const sorted = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || (b.year ?? '').localeCompare(a.year ?? ''));
-const tags = [...new Set(projects.flatMap((p) => p.tags))].sort();
+const tags = [...new Set([...projects, ...privateProjects].flatMap((p) => p.tags))].sort();
 ---
 <Base title="Projects" description="Selected projects by Dimitra Georgakaki: software, AI architecture and research work, with the technologies behind each one.">
   <section class="head">
@@ -19,6 +20,16 @@ const tags = [...new Set(projects.flatMap((p) => p.tags))].sort();
   <section class="grid" aria-label="Projects">
     {sorted.map((p) => <ProjectCard project={p} />)}
   </section>
+  {privateProjects.length > 0 && (
+    <section class="private" aria-labelledby="private-heading">
+      <h2 id="private-heading">Corporate work, available on request</h2>
+      <p class="intro">These are examples of what I built in my professional roles. The code can't be public, so each card is a description. If you're hiring, I'm happy to share a private link or set up a meeting to walk you through them.</p>
+      <p class="intro"><a class="button" href={`mailto:${site.email}?subject=${encodeURIComponent('Private projects: request')}`}>Ask for a private link</a></p>
+      <div class="grid">
+        {privateProjects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+  )}
 </Base>
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
@@ -40,5 +51,7 @@ const tags = [...new Set(projects.flatMap((p) => p.tags))].sort();
   .grid { --grid-w: min(1080px, 100vw - 2 * var(--space-4)); margin-top: var(--space-5); display: grid; gap: var(--space-3); grid-template-columns: 1fr; width: var(--grid-w); margin-inline: calc(50% - var(--grid-w) / 2); }
   @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .private .intro { max-width: 640px; margin-inline: auto; text-align: center; margin-top: var(--space-3); margin-bottom: 0; }
+  .private .grid { margin-top: var(--space-4); }
   .grid :global([hidden]) { display: none; }
 </style>
