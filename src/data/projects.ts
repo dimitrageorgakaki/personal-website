@@ -76,4 +76,16 @@ export const privateProjects: Project[] = [
     image: 'adoption-forecaster.png',
     imageAlt: 'Illustration of a forecast curve with a confidence band and a ceiling',
   },
+  {
+    title: 'NLP analytics on log events from a telecom core system',
+    private: true,
+    org: 'Telecommunications company',
+    role: 'Principal Engineer: led a small team; design, development, coaching and mentoring',
+    summary:
+      'A scheduled pipeline that turns raw log events into topics engineers can act on: collection, cleaning and extraction, LDA topic modelling tuned with Optuna, and dashboards in Elasticsearch and Kibana, all containerised.',
+    tags: ['Python', 'NLP', 'LDA', 'Optuna', 'Elasticsearch', 'Docker'],
+    links: [],
+    image: 'log-analytics.png',
+    imageAlt: 'Illustration of raw log lines being grouped into coloured topic clusters',
+  },
 ];
