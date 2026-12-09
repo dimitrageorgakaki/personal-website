@@ -76,6 +76,20 @@ export const projects: Project[] = [
     imageAlt: 'Illustration of historical order bars followed by predicted bars',
     year: '2022',
   },
+  {
+    title: 'Molecular Dynamics and Monte Carlo simulations of nanostructures',
+    summary:
+      'Part of my PhD in Physics: simulations in C of a virtual atomic force microscope nanotip interacting with semiconductor nanosamples such as silicon and germanium, using Lennard-Jones and Tersoff potentials, thermostats, simulated annealing and linked-cell optimisation.',
+    role: 'PhD research',
+    tags: ['C', 'Molecular Dynamics', 'Monte Carlo', 'CMake'],
+    links: [
+      { label: 'Source', href: 'https://github.com/georgakd/MolecularDynamics_MonteCarlo' },
+      { label: 'Thesis summary', href: 'http://thesis.ekt.gr/thesisBookReader/id/36924#page/1/mode/2up' },
+    ],
+    image: 'md-simulations.png',
+    imageAlt: 'Illustration of a nanotip above a lattice of atoms',
+    year: '2013',
+  },
   // Template: copy, fill in, and replace the placeholder above/below.
   // {
   //   title: 'Project name',
