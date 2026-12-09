@@ -64,6 +64,7 @@ export const projects: Project[] = [
     ],
     image: 'phoenix.png',
     imageAlt: 'Illustration of a building exchanging energy with the grid, with sensors on its windows',
+    year: '2022',
   },
   // Template: copy, fill in, and replace the placeholder above/below.
   // {
