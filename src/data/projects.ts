@@ -56,7 +56,7 @@ export const projects: Project[] = [
     summary:
       'Research on energy-smart buildings, shown through three services: a dashboard where occupants monitor energy use, comfort and Smart Readiness Indicator (SRI) scores; demand flexibility management that coordinates building loads with utilities; and predictive maintenance that uses sensor analytics to detect faults in legacy building hardware.',
     role: 'Head of Research Group',
-    tags: ['Smart buildings', 'Energy', 'Analytics', 'Predictive maintenance'],
+    tags: ['Kubernetes', 'Angular', 'Django', 'Smart buildings', 'Energy', 'Analytics', 'Predictive maintenance'],
     links: [
       { label: 'Dashboard video', href: 'https://www.youtube.com/watch?v=jm5tvqMHljc' },
       { label: 'Demand flexibility video', href: 'https://www.youtube.com/watch?v=KiJNjlSWqIA' },
