@@ -90,6 +90,7 @@ export const privateProjects: Project[] = [
     links: [],
     image: 'diamond.png',
     imageAlt: 'Illustration of a sea route from origin to destination passing a risk zone',
+    year: '2026',
   },
   {
     title: "Forecast next year's Internet Penetration rates based on gender/age/educational profile/country",
@@ -102,6 +103,7 @@ export const privateProjects: Project[] = [
     links: [],
     image: 'adoption-forecaster.png',
     imageAlt: 'Illustration of a forecast curve with a confidence band and a ceiling',
+    year: '2025',
   },
   {
     title: 'NLP analytics on log events from a telecom core system',
@@ -114,5 +116,6 @@ export const privateProjects: Project[] = [
     links: [],
     image: 'log-analytics.png',
     imageAlt: 'Illustration of raw log lines being grouped into coloured topic clusters',
+    year: '2023',
   },
 ];
