@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { url } from '../../data/site';
+import { url, site } from '../../data/site';
 import { getPosts, formatDate, readingTime, tagSlug } from '../../data/posts';
 
 export async function getStaticPaths() {
@@ -11,23 +11,35 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.summary} type="article" publishedTime={post.data.date} tags={post.data.tags}>
+<Base title={post.data.title} description={post.data.summary} type="article" publishedTime={post.data.date} modifiedTime={post.data.updated} tags={post.data.tags}>
   <article>
     <p class="back"><a href={url('/blog/')}>← All posts</a></p>
-    <div class="meta">{formatDate(post.data.date)} · {readingTime(post.body)}</div>
+    <div class="meta">
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      {post.data.updated && <> · Updated <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time></>}
+      · {readingTime(post.body)}
+    </div>
     <h1>{post.data.title}</h1>
+    <p class="lead">{post.data.summary}</p>
     {post.data.tags.length > 0 && (
       <ul class="tags" aria-label="Tags">
         {post.data.tags.map((t) => <li><a class="tag" href={url(`/blog/tags/${tagSlug(t)}/`)}>{t}</a></li>)}
       </ul>
     )}
     <div class="body"><Content /></div>
+    <aside class="author" aria-label="About the author">
+      <p><strong>About the author.</strong> {site.name} is an AI architect who came to the field from computational materials science and now builds services for maritime safety. Find {site.name} on
+        {site.profiles.map((p, i) => <>{i ? (i === site.profiles.length - 1 ? ' and ' : ', ') : ' '}<a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a></>)}.</p>
+    </aside>
   </article>
 </Base>
 <style>
   article { margin-top: var(--space-6); }
   .meta { color: var(--muted); font-size: 14px; margin-bottom: var(--space-2); text-align: center; }
   h1 { margin-bottom: var(--space-3); }
+  .lead { font-size: 1.15em; color: var(--muted); text-align: center; margin: 0 0 var(--space-3); }
+  .author { margin-top: var(--space-6); padding-top: var(--space-3); border-top: 1px solid var(--hairline); font-size: 15px; color: var(--muted); }
+  .author p { margin: 0; }
   .tags { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-1); }
   .tag { text-decoration: none; margin: 0; }
   .tag:hover { border-color: var(--accent); color: var(--accent); }
